@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Audi TT RS — Стажировки в мире скорости</title>
+    <link rel="stylesheet" href="Project1.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Иконки Lucide для современного UX -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+
+<header>
+    <div class="nav container">
+        <div class="logo">Audi <span>TT RS</span></div>
+        
+        <!-- Расширенная панель задач -->
+        <div class="links">
+            <a href="#jobs">Стажировки</a>
+            <a href="#about">О нас</a>
+            <a href="#gallery">Галерея</a>
+            <a href="#faq">Вопросы</a>
+            <a href="#contacts">Контакты</a>
+        </div>
+        
+        <button id="themeBtn" aria-label="Переключить тему">
+            <i data-lucide="moon" class="theme-icon"></i>
+        </button>
+    </div>
+</header>
+
+<section class="hero">
+    <div class="container hero-content">
+        <div class="hero-text">
+            <h1>Старт карьеры на скорости <span class="gradient-text">TT RS</span></h1>
+            <p>Станьте частью легендарного немецкого бренда. Инженерия, дизайн, маркетинг и автоспорт — найдите стажировку в команде мечты.</p>
+            <div class="search-wrapper">
+                <i data-lucide="search" class="search-icon"></i>
+                <input id="searchInput" placeholder="Поиск по направлению, технологиям или локации...">
+            </div>
+        </div>
+        <div class="hero-box">
+            <div class="floating-card">🏎️</div>
+        </div>
+    </div>
+</section>
+
+<!-- Блок информации «О нас» -->
+<section id="about" class="about-brand">
+    <div class="container about-grid">
+        <div class="about-text">
+            <h2>О платформе Audi TT RS</h2>
+            <p><strong>Audi TT RS Career</strong> — это специализированная экосистема для поиска талантов. Мы вдохновлены синергией легендарного спорткара Audi TT RS: его эффективностью, заряженным характером и технологичностью.</p>
+            <p>Наша цель — сократить дистанцию между амбициозными студентами и высокотехнологичным производством. Мы предлагаем стажировки как в инженерных департаментах Германии, так и в региональных дистрибьюторских и IT-офисах по всему миру.</p>
+        </div>
+        <div class="about-img-wrapper">
+            <img src="https://images.unsplash.com/photo-1614162692292-7ac56d7f7f1e?auto=format&fit=crop&w=600&q=80" alt="Audi Sport" class="ui-img">
+        </div>
+    </div>
+</section>
+
+<section class="categories">
+    <div class="container">
+        <h2>Направления подготовки</h2>
+        <div class="cat-grid">
+            <button class="cat active" data-category="all">⚡ Все сферы</button>
+            <button class="cat" data-category="it">💻 Авто-IT & AI</button>
+            <button class="cat" data-category="design">🎨 Автодизайн</button>
+            <button class="cat" data-category="marketing">📈 Маркетинг & PR</button>
+            <button class="cat" data-category="finance">💰 Финансы & Аналитика</button>
+            <button class="cat" data-category="engineering">🛠️ Инженерия</button>
+        </div>
+    </div>
+</section>
+
+<section id="jobs" class="jobs-section">
+    <div class="container">
+        <h2>Открытые стажировки (Германия / Удаленно)</h2>
+        <div id="jobsContainer" class="jobs-grid"></div>
+    </div>
+</section>
+
+<!-- Фотогалерея для визуального UX -->
+<section id="gallery" class="gallery-section">
+    <div class="container">
+        <h2>Жизнь в стиле Audi Sport</h2>
+        <div class="gallery-grid">
+            <img src="https://images.unsplash.com/photo-1542282088-fe8426682b8f?auto=format&fit=crop&w=400&q=80" alt="Audi Car">
+            <img src="https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7?auto=format&fit=crop&w=400&q=80" alt="Audi Interior">
+            <img src="https://images.unsplash.com/photo-1580273916550-e323be2ae537?auto=format&fit=crop&w=400&q=80" alt="Audi Racing">
+        </div>
+    </div>
+</section>
+
+<!-- Вопросы и ответы (FAQ) -->
+<section id="faq" class="faq-section">
+    <div class="container">
+        <h2>Часто задаваемые вопросы</h2>
+        <div class="faq-item">
+            <h4>Можно ли проходить стажировку удаленно?</h4>
+            <p>Да, направления IT, Маркетинг и Аналитика поддерживают гибридный или полностью удаленный формат работы.</p>
+        </div>
+        <div class="faq-item">
+            <h4>Оплачиваются ли стажировки?</h4>
+            <p>Абсолютно все стажировки в Audi TT RS являются оплачиваемыми, ставка зависит от локации и направления.</p>
+        </div>
+    </div>
+</section>
+
+<div id="modal" class="modal">
+    <div class="modal-content">
+        <button id="closeModal" class="close-btn">&times;</button>
+        <h2>Подать резюме в Audi</h2>
+        <p class="modal-subtitle">Сделайте первый шаг к карьере в автоспорте</p>
+        
+        <form id="applyForm" onsubmit="event.preventDefault(); handleApplySubmit();">
+            <div class="input-group">
+                <label>ФИО студента</label>
+                <input type="text" placeholder="Константинопольский Александр" required>
+            </div>
+            <div class="input-group">
+                <label>Контактный Email</label>
+                <input type="email" placeholder="alex@audi-talent.com" required>
+            </div>
+            <div class="input-group">
+                <label>Ссылка на портфолио / GitHub</label>
+                <input type="url" placeholder="https://github.com/yourprofile">
+            </div>
+            <div class="input-group">
+                <label>Почему вы хотите в команду Audi?</label>
+                <textarea placeholder="Опишите вашу страсть к автомобилям и ваши ключевые навыки..." rows="4" required></textarea>
+            </div>
+            <button type="submit" class="btn-submit">Отправить в HR-департамент</button>
+        </form>
+    </div>
+</div>
+
+<footer id="contacts">
+    <div class="container">
+        <p>📍 Главная штаб-квартира: Ингольштадт, Германия | Email: career@audi-ttrs.de</p>
+        <p style="margin-top: 10px; opacity: 0.6;">© 2026 Audi TT RS Careers Portal. Все права защищены.</p>
+    </div>
+</footer>
+
+<script src="Project2.js"></script>
+</body>
+</html>
